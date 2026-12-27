@@ -1,3 +1,18 @@
+# Aktuell status – GPT Byggaren 1.7.1
+
+- Produktplan 48/48; format 0.2 oförändrat.
+- Nästa distributionsversion 1.6.0 (senaste tidigare tagg v1.5.3).
+- Fyra kanoniska domänskills; sex runtimepaket; separat ArchiMate Engine.
+- CI och release använder versionslåst GPT Byggaren 1.7.1.
+- Lokal originalmotor: självtest och distributionsvalidering PASS, 0 lintfel och 3 varningar (likadana fixture-README/changelogs).
+- Domänregression 13/13; fem extraherade skillpaket klarade projektlivscykel, modelländring, analys och Model Exchange. ArchiMate Engine självtest PASS.
+- Exakt åtta ZIP-filer, manifest och checksummor verifierade. GitHub CI och release är ännu inte körda för denna ändring.
+- Faktisk värdinstallation och språkmodellparitet återstår.
+
+Se `docs/gpt-builder-1.7.1-migration.md` och `project-status.yaml`.
+
+## Historisk status (före aktuell uppgradering)
+
 # Development status
 
 | Item | Status |

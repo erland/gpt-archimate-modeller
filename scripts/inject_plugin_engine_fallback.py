@@ -38,7 +38,7 @@ aldrig som fullständig funktionell acceptans.
 """
     with zipfile.ZipFile(archive) as z:
         data = {n:z.read(n) for n in z.namelist()}
-    paths = sorted(n for n in data if n.startswith("skills/") and n.endswith("/SKILL.md"))
+    paths = sorted(n for n in data if n.startswith("skills/") and n.endswith("/SKILL.md") and n != "skills/start/SKILL.md")
     if len(paths) != 4:
         raise SystemExit(f"Expected 4 plugin SKILL.md files, got {len(paths)}")
     for name in paths:
@@ -54,6 +54,10 @@ aldrig som fullständig funktionell acceptans.
         for name,payload in sorted(data.items()):
             z.writestr(name,payload)
     temp.replace(archive)
+    if archive.name.startswith(project_id + "-claude-plugin-"):
+        stage = ROOT / "build" / "claude-plugin"
+        for name, payload in data.items():
+            (stage / name).write_bytes(payload)
     # Verify that the actual packaged Skill instructions contain the link.
     with zipfile.ZipFile(archive) as z:
         for name in paths:
@@ -67,4 +71,5 @@ if __name__=="__main__":
     args=p.parse_args()
     cfg=yaml.safe_load((ROOT/"gpt-project.yaml").read_text(encoding="utf-8"))
     project_id=cfg["project"]["id"]
-    patch(Path(args.dist)/f"{project_id}-plugin-{args.version}.zip",args.version,project_id)
+    for runtime in ("plugin", "claude-plugin"):
+        patch(Path(args.dist)/f"{project_id}-{runtime}-{args.version}.zip",args.version,project_id)

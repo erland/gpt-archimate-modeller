@@ -35,13 +35,13 @@ jobs:
         run: |
           set -euo pipefail
           curl -fLSs --retry 3 \
-            'https://github.com/erland/gpt-byggaren/releases/download/v1.6.33/gpt-byggaren-engine-1.6.33.zip' \
-            -o /tmp/gpt-byggaren-engine-1.6.33.zip
+            'https://github.com/erland/gpt-byggaren/releases/download/v1.7.1/gpt-byggaren-engine-1.7.1.zip' \
+            -o /tmp/gpt-byggaren-engine-1.7.1.zip
           python - <<'PY'
           import zipfile
           from pathlib import Path
-          src=Path('/tmp/gpt-byggaren-engine-1.6.33.zip')
-          root=Path('/tmp/gpt-byggaren-engine-1.6.33')
+          src=Path('/tmp/gpt-byggaren-engine-1.7.1.zip')
+          root=Path('/tmp/gpt-byggaren-engine-1.7.1')
           with zipfile.ZipFile(src) as archive:
               for item in archive.infolist():
                   p=Path(item.filename)
@@ -50,12 +50,12 @@ jobs:
               archive.extractall(root)
           print('Extracted pinned engine',src.name)
           PY
-      - name: Build and verify canonical 1.6.33 distributions
-        run: bash scripts/build_distributions_1_6_33.sh "${{ steps.version.outputs.version }}"
+      - name: Build and verify canonical 1.7.1 distributions
+        run: bash scripts/build_distributions_1_7_1.sh "${{ steps.version.outputs.version }}"
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: archimate-yaml-ea-gpt-1.6.33-v${{ steps.version.outputs.version }}
+          name: archimate-modeller-1.7.1-v${{ steps.version.outputs.version }}
           path: |
             dist/*.zip
             dist/DELIVERY-MANIFEST.json

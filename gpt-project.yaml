@@ -3,10 +3,10 @@ project:
   id: archimate-modeller
   name: ArchiMate Modeller
   language: sv
-  description: "ArchiMate 3.2-modellering, analys och interoperabilitet med YAML-projektpaket."
+  description: ArchiMate 3.2-modellering, analys och interoperabilitet med YAML-projektpaket.
 development:
-  plan: docs/gpt-builder-1.6.33-migration.md
-  status: migration-status-1.6.33.yaml
+  plan: docs/gpt-builder-1.7.1-migration.md
+  status: project-status.yaml
   human_readable_status: STATUS.md
 structure:
   canonical_root: canonical
@@ -52,100 +52,100 @@ skills:
   schema: schemas/skill-contract.schema.json
   mode: inferred
   definitions:
-    - id: project-workflow
-      name: Projekt- och ändringshantering
-      description: "Öppna, skapa, ändra, migrera, validera och paketera EA-projekt."
-      source: canonical/skills/project-workflow/behavior.md
-      references: []
-      assets:
-        - versioning/policy.yaml
-        - templates/ea-project-split.bundle.json
-        - quality/profile.yaml
-        - package/zip-robustness.yaml
-        - package/project-zip-contract.yaml
-        - schemas/new-project.schema.json
-        - schemas/ea-package.schema.json
-        - schemas/ea-project.schema.json
-        - metamodel/elements.yaml
-        - metamodel/relationships.yaml
-        - metamodel/relationship-matrix.yaml
-      scripts:
-        - scripts/project_control.py
-        - scripts/update_project.py
-        - scripts/new_project.py
-        - scripts/pack_project.py
-        - scripts/validate_project_zip.py
-        - scripts/safe_unpack.py
-        - scripts/migrate_project.py
-        - scripts/apply_changes.py
-        - scripts/assemble_project.py
-        - scripts/identity.py
-        - scripts/model_index.py
-        - scripts/model_loader.py
-        - scripts/quality_check.py
-        - scripts/validate.py
-        - scripts/validate_temporal.py
-        - scripts/versioning.py
-    - id: archimate-modeling
-      name: ArchiMate-modellering
-      description: "Modellera ArchiMate-element, relationer, identiteter och evidens."
-      source: canonical/skills/archimate-modeling/behavior.md
-      references: []
-      assets:
-        - versioning/policy.yaml
-        - schemas/ea-package.schema.json
-        - schemas/ea-project.schema.json
-        - metamodel/elements.yaml
-        - metamodel/relationships.yaml
-        - metamodel/relationship-matrix.yaml
-      scripts:
-        - scripts/apply_changes.py
-        - scripts/identity.py
-        - scripts/assemble_project.py
-        - scripts/validate.py
-        - scripts/quality_check.py
-        - scripts/model_index.py
-        - scripts/model_loader.py
-        - scripts/validate_temporal.py
-        - scripts/versioning.py
-    - id: architecture-analysis
-      name: Arkitekturanalys
-      description: "Analysera modellen med queries, påverkan, rapporter och views."
-      source: canonical/skills/architecture-analysis/behavior.md
-      references: []
-      assets:
-        - schemas/ea-package.schema.json
-        - schemas/ea-project.schema.json
-        - metamodel/elements.yaml
-        - metamodel/relationships.yaml
-        - metamodel/relationship-matrix.yaml
-      scripts:
-        - scripts/query.py
-        - scripts/impact_analysis.py
-        - scripts/model_loader.py
-        - scripts/render_report.py
-        - scripts/compile_view.py
-        - scripts/export_diagram.py
-        - scripts/architecture_states.py
-        - scripts/assemble_project.py
-        - scripts/identity.py
-        - scripts/model_index.py
-    - id: interoperability
-      name: Import och export
-      description: "ArchiMate Model Exchange-import/export med staging och spårbarhet."
-      source: canonical/skills/interoperability/behavior.md
-      references: []
-      assets:
-        - schemas/ea-package.schema.json
-        - schemas/ea-project.schema.json
-        - metamodel/elements.yaml
-        - metamodel/relationships.yaml
-        - metamodel/relationship-matrix.yaml
-      scripts:
-        - scripts/import_model_exchange.py
-        - scripts/export_model_exchange.py
-        - scripts/identity.py
-        - scripts/assemble_project.py
+  - id: project-workflow
+    name: Projekt- och ändringshantering
+    description: Öppna, skapa, ändra, migrera, validera och paketera EA-projekt.
+    source: canonical/skills/project-workflow/behavior.md
+    references: []
+    assets:
+    - versioning/policy.yaml
+    - templates/ea-project-split.bundle.json
+    - quality/profile.yaml
+    - package/zip-robustness.yaml
+    - package/project-zip-contract.yaml
+    - schemas/new-project.schema.json
+    - schemas/ea-package.schema.json
+    - schemas/ea-project.schema.json
+    - metamodel/elements.yaml
+    - metamodel/relationships.yaml
+    - metamodel/relationship-matrix.yaml
+    scripts:
+    - scripts/project_control.py
+    - scripts/update_project.py
+    - scripts/new_project.py
+    - scripts/pack_project.py
+    - scripts/validate_project_zip.py
+    - scripts/safe_unpack.py
+    - scripts/migrate_project.py
+    - scripts/apply_changes.py
+    - scripts/assemble_project.py
+    - scripts/identity.py
+    - scripts/model_index.py
+    - scripts/model_loader.py
+    - scripts/quality_check.py
+    - scripts/validate.py
+    - scripts/validate_temporal.py
+    - scripts/versioning.py
+  - id: archimate-modeling
+    name: ArchiMate-modellering
+    description: Modellera ArchiMate-element, relationer, identiteter och evidens.
+    source: canonical/skills/archimate-modeling/behavior.md
+    references: []
+    assets:
+    - versioning/policy.yaml
+    - schemas/ea-package.schema.json
+    - schemas/ea-project.schema.json
+    - metamodel/elements.yaml
+    - metamodel/relationships.yaml
+    - metamodel/relationship-matrix.yaml
+    scripts:
+    - scripts/apply_changes.py
+    - scripts/identity.py
+    - scripts/assemble_project.py
+    - scripts/validate.py
+    - scripts/quality_check.py
+    - scripts/model_index.py
+    - scripts/model_loader.py
+    - scripts/validate_temporal.py
+    - scripts/versioning.py
+  - id: architecture-analysis
+    name: Arkitekturanalys
+    description: Analysera modellen med queries, påverkan, rapporter och views.
+    source: canonical/skills/architecture-analysis/behavior.md
+    references: []
+    assets:
+    - schemas/ea-package.schema.json
+    - schemas/ea-project.schema.json
+    - metamodel/elements.yaml
+    - metamodel/relationships.yaml
+    - metamodel/relationship-matrix.yaml
+    scripts:
+    - scripts/query.py
+    - scripts/impact_analysis.py
+    - scripts/model_loader.py
+    - scripts/render_report.py
+    - scripts/compile_view.py
+    - scripts/export_diagram.py
+    - scripts/architecture_states.py
+    - scripts/assemble_project.py
+    - scripts/identity.py
+    - scripts/model_index.py
+  - id: interoperability
+    name: Import och export
+    description: ArchiMate Model Exchange-import/export med staging och spårbarhet.
+    source: canonical/skills/interoperability/behavior.md
+    references: []
+    assets:
+    - schemas/ea-package.schema.json
+    - schemas/ea-project.schema.json
+    - metamodel/elements.yaml
+    - metamodel/relationships.yaml
+    - metamodel/relationship-matrix.yaml
+    scripts:
+    - scripts/import_model_exchange.py
+    - scripts/export_model_exchange.py
+    - scripts/identity.py
+    - scripts/assemble_project.py
 knowledge_architecture:
   canonical_root: knowledge
 runtime:
@@ -189,6 +189,12 @@ runtime:
       readme: templates/README.opencode.md.tpl
   custom_gpt:
     enabled: false
+  claude_plugin:
+    enabled: true
+    role: peer_distribution
+    mode: claude_plugin
+    templates:
+      readme: templates/README.claude-plugin.md.tpl
 capabilities:
   contract_version: 1
   schema: schemas/capability-contract.schema.json
@@ -203,9 +209,15 @@ capabilities:
       level: required
     persistent_state:
       level: required
-
 build_system:
-  targets: [project, chat, claude_project, claude_skills, opencode, plugin]
+  targets:
+  - project
+  - chat
+  - claude_project
+  - claude_skills
+  - opencode
+  - plugin
+  - claude_plugin
   runtime_targets:
     chat:
       runtime_id: chatgpt_chat
@@ -237,3 +249,39 @@ build_system:
       builder: plugin
       artifact_type: plugin_zip
       filename_pattern: <project-id>-plugin-<version>.zip
+    claude_plugin:
+      builder: claude_plugin
+      runtime_key: claude_plugin
+      runtime_id: claude_plugin
+      artifact_type: claude_plugin_zip
+      filename_pattern: <project-id>-claude-plugin-<version>.zip
+  runtime_target_contract: 2
+workspace_state:
+  contract_version: 1
+  workspace:
+    requirement: required
+    persistence: required
+    portable: true
+    separate_from_assistant: true
+    artifact: EA project ZIP
+  state:
+    requirement: required
+    persistence: required
+    authority: workspace_file
+    conversation_fallback: false
+    format: yaml
+    path: project.yaml
+  runtime_preferences:
+    chat: workspace_file
+    agent: workspace_file
+  schema: schemas/workspace-state-contract.schema.json
+build:
+  build_claude_plugin_zip: true
+runtime_parity:
+  registered_runtimes:
+  - chatgpt_chat
+  - openai_plugin
+  - claude_project
+  - claude_skills
+  - opencode
+  - claude_plugin

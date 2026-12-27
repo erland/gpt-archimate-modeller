@@ -2,9 +2,9 @@
 
 Ett ZIP-baserat verktygs- och GPT-paket för att skapa, underhålla, analysera och exportera Enterprise Architecture-modeller med **ArchiMate 3.2** som semantisk kärna och **YAML som source of truth**.
 
-## GPT Byggaren 1.6.33: separat ArchiMate Engine ZIP
+## GPT Byggaren 1.7.1: separat ArchiMate Engine ZIP
 
-Utöver fem runtimepaket och det genererade projektpaketet byggs nu en **sjunde ZIP-artefakt**: `archimate-modeller-engine-<version>.zip`. Engine är en fristående Python-runtime med kanoniska skript, schemas, metamodell, projektmallar, CLI, `requirements.txt` och `selftest.py`. Den kräver inte ett installerat plugin eller en MCP-server.
+Utöver sex runtimepaket och det genererade projektpaketet byggs nu en **åttonde ZIP-artefakt**: `archimate-modeller-engine-<version>.zip`. Engine är en fristående Python-runtime med kanoniska skript, schemas, metamodell, projektmallar, CLI, `requirements.txt` och `selftest.py`. Den kräver inte ett installerat plugin eller en MCP-server.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -14,7 +14,7 @@ python archimate_engine.py --help
 
 Chat, Plugin och OpenCode kan använda Skill-skript där exekvering stöds; Engine ZIP är det dokumenterade alternativet när skripten inte kan köras direkt i värden. Att bifoga ZIP-filen aktiverar inte automatiskt verktyg. Se `engine/README.md` och `docs/runtime-parity-1.6.33.md`.
 
-Tidigare avsnitt om GPT Byggaren 1.5 nedan är historiska och beskriver inte den aktuella 1.6.33-distributionen.
+Tidigare avsnitt om GPT Byggaren 1.5 nedan är historiska och beskriver inte den aktuella 1.7.1-distributionen.
 
 ## För användare
 
@@ -78,35 +78,25 @@ Aktuell utvecklingsstatus: [STATUS.md](STATUS.md)
 
 Ändringshistorik: [CHANGELOG.md](CHANGELOG.md)
 
-## Paketversion
+## Paketversion och release
 
-`1.0.0`
+Nästa distributionsversion: **1.6.0**. EA-projektformatet förblir 0.2.
+GitHub Actions bygger sex jämbördiga runtimepaket från samma kanoniska källor:
 
-Genomförd utvecklingsplan: **48 / 48 steg**.
+- Chat ZIP
+- Claude Projects (textbaserat; skriptexekvering värdberoende)
+- Claude Skills
+- Claude Plugin (fyra domänskills och `/archimate-modeller:start`)
+- OpenCode
+- OpenAI Plugin
 
-Produktplanen för v1.0 är komplett.
+Dessutom byggs komplett projekt-ZIP och en separat ArchiMate Engine ZIP.
+`gpt-project.yaml` styr aktuella mål; den historiska 1.5-registryfilen används endast av äldre verktyg.
+GitHub Release-taggen styr artefakternas version. Bygget verifierar exakt åtta ZIP-filer, leveransmanifest och SHA-256.
+Se [migrationsplanen](docs/gpt-builder-1.7.1-migration.md) och [status](STATUS.md).
+Custom GPT ingår inte i nuvarande distributioner.
 
-## Stable release
-
-Version **1.0.0** är release-ready. Efter merge skapar och publicerar du en GitHub Release;
-release-taggen blir automatiskt versionskälla för distributionspaketen. Se `release/RELEASE-NOTES.md`, `release/RELEASE-CHECKLIST.md`
-och `release/RELEASE-MANIFEST.yaml`.
-
-## GitHub release och distributionspaket
-
-Repo-roten är katalogen där denna `README.md` ligger. GitHub Actions bygger fem runtime-distributioner från samma canonical kontrakt:
-
-- **Chat ZIP** — för uppladdning direkt i en ChatGPT-konversation.
-- **Custom GPT** — för registrering i GPT Builder.
-- **Claude Projects** — reduced parity med canonical behavior men utan antagen lokal tool-exekvering.
-- **OpenCode** — equivalent peer runtime med typade ArchiMate-tools och explicit `projectRoot`.
-- **OpenAI Plugin** — skills-first peer runtime med `equivalent_runtime_dependent` parity och paketerad Python-toolchain.
-
-Se [`docs/release-and-ci.md`](docs/release-and-ci.md).
-
-`runtime/distribution-registry.yaml` är source of truth för aktiva runtimes och releaseartefakternas namn. Taggen styr versionsnumret; releasebygget skapar även `SHA256SUMS.txt`, `release-metadata.yaml` och `distribution-build-manifest.json`.
-
-## GPT Byggaren 1.5 runtime migration
+## Historik: GPT Byggaren 1.5 runtime migration
 
 Projektet är migrerat till GPT Byggaren 1.5.0 utan att ändra canonical ArchiMate-beteende, projektformat eller stabil produktversion.
 

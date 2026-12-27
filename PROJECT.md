@@ -1,7 +1,8 @@
-# ArchiMate YAML EA GPT
+# ArchiMate Modeller
 
-Detta projekt modellerar, analyserar och utbyter ArchiMate 3.2-arkitekturmodeller med YAML som auktoritativ källa och ett portabelt EA-projekt-ZIP.
-
-Produktversion: 1.0.0. YAML-projektformat: 0.2. Produktplan: 48/48 slutförd.
-
-Migrationen till GPT Byggaren 1.6.33 sker beteendebevarande på grenen migration/gpt-byggaren-1.6.33. Se docs/gpt-builder-1.6.33-migration.md och migration-status-1.6.33.yaml. Den ursprungliga gpt/SYSTEM_INSTRUCTION.md bevaras som paritetsreferens. Den tidigare 1.5-distributionen gäller tills ny distributionsvalidering passerat.
+ArchiMate 3.2, YAML-projektformat 0.2. Produktplan 48/48.
+Nästa distributionsversion 1.6.0, byggmotor GPT Byggaren 1.7.1.
+Kanonisk kärna och fyra befintliga skills i `canonical/`; originalinstruktionen
+`gpt/SYSTEM_INSTRUCTION.md` bevaras som paritetsreferens.
+Aktuell profil: `gpt-project.yaml`. Plan: `docs/gpt-builder-1.7.1-migration.md`.
+Status: `project-status.yaml` och `STATUS.md`.

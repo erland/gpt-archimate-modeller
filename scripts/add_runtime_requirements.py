@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Include explicit Python dependencies in the four script-capable runtime ZIPs."""
+"""Include explicit Python dependencies in the five script-capable runtime ZIPs."""
 import argparse
 import hashlib
 import json
@@ -39,7 +39,7 @@ def main():
     cfg = yaml.safe_load((ROOT / "gpt-project.yaml").read_text(encoding="utf-8"))
     project_id = cfg["project"]["id"]
     requirements = (ROOT / "engine" / "requirements.txt").read_bytes()
-    for runtime in ("chat", "claude_skills", "opencode", "plugin"):
+    for runtime in ("chat", "claude_skills", "opencode", "plugin", "claude_plugin"):
         pattern = cfg["build_system"]["runtime_targets"][runtime]["filename_pattern"]
         name = pattern.replace("<project-id>", project_id).replace("<version>", args.version)
         patch_archive(Path(args.dist) / name, requirements)

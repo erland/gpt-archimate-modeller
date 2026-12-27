@@ -3,7 +3,7 @@
 import json,subprocess,sys,tempfile,zipfile
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
-targets={"chat":("*-chat-*.zip","assistant/skills/"),"claude_skills":("*-claude-skills-*.zip","skills/"),"opencode":("*-opencode-*.zip",".opencode/skills/"),"plugin":("*-plugin-*.zip","skills/")}
+targets={"chat":("*-chat-*.zip","assistant/skills/"),"claude_skills":("*-claude-skills-*.zip","skills/"),"opencode":("*-opencode-*.zip",".opencode/skills/"),"claude_plugin":("*-claude-plugin-*.zip","skills/"),"plugin":("archimate-modeller-plugin-*.zip","skills/")}
 errors=[]
 for runtime,(pattern,prefix) in targets.items():
     archives=list((root/"dist").glob(pattern))

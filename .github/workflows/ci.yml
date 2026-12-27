@@ -11,6 +11,8 @@ permissions:
 jobs:
   validate-and-test:
     runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,7 +22,7 @@ jobs:
           cache-dependency-path: requirements-dev.txt
       - name: Install dependencies
         run: python -m pip install -r requirements-dev.txt
-      - name: Audit Skill Python dependencies (migration 1.6.33)
+      - name: Audit Skill Python dependencies (migration 1.7.1)
         run: |
           python scripts/audit_skill_python_dependencies.py --output skill-python-dependencies.json
           python -m json.tool skill-python-dependencies.json >/dev/null
@@ -64,31 +66,3 @@ jobs:
           python scripts/validate_archimate_tool_contract.py
           python scripts/validate_distribution_registry.py
           python scripts/scan_repository_hygiene.py .
-          python scripts/validate_release_workflow.py
-          python scripts/validate_stable_release.py
-          python scripts/validate_gpt_builder_1_5_release_readiness.py
-      - name: Build and validate distributions
-        shell: bash
-        run: |
-          VERSION="$(tr -d '[:space:]' < VERSION)"
-          python scripts/build_all_distributions.py --version "$VERSION" --output-dir dist
-          python scripts/validate_all_distributions.py --manifest dist/distribution-build-manifest.json
-          CHAT="dist/archimate-yaml-ea-gpt-chat-v$VERSION.zip"
-          CUSTOM="dist/archimate-yaml-ea-gpt-custom-gpt-v$VERSION.zip"
-          CLAUDE="dist/archimate-yaml-ea-gpt-claude-projects-v$VERSION.zip"
-          OPENCODE="dist/archimate-yaml-ea-gpt-opencode-v$VERSION.zip"
-          PLUGIN="dist/archimate-yaml-ea-gpt-plugin-v$VERSION.zip"
-          python scripts/run_runtime_instruction_adherence.py --contract evals/runtime-parity-contract.yaml --runtime chat_zip --artifact "$CHAT"
-          python scripts/validate_chat_gpt_builder_1_5.py --artifact "$CHAT"
-          python scripts/run_runtime_instruction_adherence.py --contract evals/runtime-parity-contract.yaml --runtime custom_gpt --artifact "$CUSTOM"
-          python scripts/validate_custom_gpt_builder_1_5.py --artifact "$CUSTOM"
-          python scripts/run_runtime_instruction_adherence.py --contract evals/runtime-parity-contract.yaml --runtime claude_projects --artifact "$CLAUDE"
-          python scripts/validate_claude_gpt_builder_1_5.py --artifact "$CLAUDE"
-          python scripts/run_runtime_instruction_adherence.py --contract evals/runtime-parity-contract.yaml --runtime opencode --artifact "$OPENCODE"
-          python scripts/validate_opencode_gpt_builder_1_5.py --artifact "$OPENCODE"
-          python scripts/run_runtime_instruction_adherence.py --contract evals/runtime-parity-contract.yaml --runtime openai_plugin --artifact "$PLUGIN"
-          python scripts/validate_runtime_parity.py \
-            --contract evals/runtime-parity-contract.yaml \
-            --runtime-contract runtime/runtime-contract.json \
-            --tool-contract runtime/archimate-tool-contract.json \
-            --chat "$CHAT" --custom "$CUSTOM" --claude "$CLAUDE" --opencode "$OPENCODE" --plugin "$PLUGIN"
