@@ -1,29 +1,36 @@
 schema_version: 1
 project:
-  id: archimate-yaml-ea-gpt
-  name: ArchiMate YAML EA GPT
+  id: archimate-modeller
+  name: ArchiMate Modeller
 plan:
-  path: docs/gpt-builder-1.6.33-migration.md
+  path: docs/gpt-builder-1.7.1-migration.md
   total_steps: 6
 progress:
   current_phase: migration
-  current_step: 2
-  last_completed_step: 0
-  completed_steps: []
+  current_step: 6
+  last_completed_step: 5
+  completed_steps:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
   skipped_steps: []
   inserted_steps: []
 state:
-  overall: blocked
-  blocking_issues:
-    - canonical_project_lint_not_yet_passing
-  warnings: []
+  overall: in_progress
+  blocking_issues: []
+  warnings:
+  - host_acceptance_pending
+  - github_ci_pending
+  - three_lint_warnings_duplicate_fixture_markdown
 next_step:
-  recommended: verify_canonical_lint
-  title: Verifiera GPT Byggaren 1.6.33-lint
-  reason: Fyra tidigare lintfel ska vara åtgärdade och kontrollen måste stoppa vid result fail.
+  recommended: verify_github_ci_and_hosts
+  title: Verifiera GitHub CI och verkliga värdar
+  reason: Lokal canonical lint och distributioner passerade; runtimeacceptans och
+    CI återstår.
 resume:
   supported: true
   required_files:
-    - gpt-project.yaml
-    - project-status.yaml
-    - migration-status-1.6.33.yaml
+  - gpt-project.yaml
+  - project-status.yaml

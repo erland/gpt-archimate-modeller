@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check packaged Skill scripts for the five GPT Byggaren 1.6.33 distributions."""
+"""Check packaged Skill scripts for the six GPT Byggaren 1.7.1 distributions."""
 import io
 import json
 import sys
@@ -20,7 +20,8 @@ patterns = {
     "chat": ("*-chat-*.zip", "assistant/skills/"),
     "claude_skills": ("*-claude-skills-*.zip", "skills/"),
     "opencode": ("*-opencode-*.zip", ".opencode/skills/"),
-    "plugin": ("*-plugin-*.zip", "skills/"),
+    "claude_plugin": ("*-claude-plugin-*.zip", "skills/"),
+    "plugin": ("archimate-modeller-plugin-*.zip", "skills/"),
 }
 errors = []
 for runtime, (pattern, prefix) in patterns.items():
@@ -46,6 +47,6 @@ else:
     with zipfile.ZipFile(claude[0]) as archive:
         if "project/instructions.md" not in archive.namelist():
             errors.append("claude_project: missing instructions")
-report = {"status": "fail" if errors else "pass", "skills": expected, "archives_checked": 5, "errors": errors}
+report = {"status": "fail" if errors else "pass", "skills": expected, "archives_checked": 6, "errors": errors}
 print(json.dumps(report, ensure_ascii=False, indent=2))
 sys.exit(bool(errors))

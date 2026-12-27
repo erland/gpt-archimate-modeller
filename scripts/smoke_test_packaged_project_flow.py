@@ -11,7 +11,8 @@ root=Path(__file__).resolve().parents[1]
 targets={"chat":("*-chat-*.zip","assistant/skills/project-workflow"),
          "claude_skills":("*-claude-skills-*.zip","skills/project-workflow"),
          "opencode":("*-opencode-*.zip",".opencode/skills/project-workflow"),
-         "plugin":("*-plugin-*.zip","skills/project-workflow")}
+         "claude_plugin":("*-claude-plugin-*.zip","skills/project-workflow"),
+         "plugin":("archimate-modeller-plugin-*.zip","skills/project-workflow")}
 errors=[]
 for target,(glob,skill_path) in targets.items():
     archives=list((root/"dist").glob(glob))

@@ -25,5 +25,17 @@ def main():
         assert "{{VERSION}}" not in text, f"{runtime}: unrendered version placeholder"
         print(f"PASS: {runtime} has Engine download URL for {args.version}")
 
+    for runtime in ("plugin", "claude_plugin"):
+        pattern = cfg["build_system"]["runtime_targets"][runtime]["filename_pattern"]
+        archive = Path(args.dist) / pattern.replace("<project-id>", project).replace("<version>", args.version)
+        with zipfile.ZipFile(archive) as z:
+            for skill in cfg["skills"]["definitions"]:
+                name = f"skills/{skill['id']}/SKILL.md"
+                assert url in z.read(name).decode("utf-8"), name
+            if runtime == "claude_plugin":
+                router = z.read("skills/start/SKILL.md").decode("utf-8")
+                assert all(f"/{project}:{skill['id']}" in router for skill in cfg["skills"]["definitions"])
+                print("PASS: Claude Plugin start router and four Engine links")
+
 if __name__ == "__main__":
     main()

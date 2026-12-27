@@ -53,13 +53,13 @@ jobs:
         run: |
           set -euo pipefail
           curl -fLSs --retry 3 \
-            'https://github.com/erland/gpt-byggaren/releases/download/v1.6.33/gpt-byggaren-engine-1.6.33.zip' \
-            -o /tmp/gpt-byggaren-engine-1.6.33.zip
+            'https://github.com/erland/gpt-byggaren/releases/download/v1.7.1/gpt-byggaren-engine-1.7.1.zip' \
+            -o /tmp/gpt-byggaren-engine-1.7.1.zip
           python - <<'PY'
           import zipfile
           from pathlib import Path
-          src=Path('/tmp/gpt-byggaren-engine-1.6.33.zip')
-          root=Path('/tmp/gpt-byggaren-engine-1.6.33')
+          src=Path('/tmp/gpt-byggaren-engine-1.7.1.zip')
+          root=Path('/tmp/gpt-byggaren-engine-1.7.1')
           with zipfile.ZipFile(src) as archive:
               for item in archive.infolist():
                   p=Path(item.filename)
@@ -72,17 +72,17 @@ jobs:
         env:
           RELEASE_TAG: ${{ steps.tag.outputs.tag }}
         run: |
-          bash scripts/build_distributions_1_6_33.sh "${{ steps.tag.outputs.version }}"
+          bash scripts/build_distributions_1_7_1.sh "${{ steps.tag.outputs.version }}"
           mkdir -p release-artifacts
           cp dist/*.zip dist/DELIVERY-MANIFEST.json dist/SHA256SUMS.txt release-artifacts/
 
       - name: Validate exact release asset set
-        run: python scripts/validate_release_assets_1_6_33.py --version "${{ steps.tag.outputs.version }}" --dir release-artifacts
+        run: python scripts/validate_current_release_assets.py --version "${{ steps.tag.outputs.version }}" --dir release-artifacts
 
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: archimate-yaml-ea-gpt-${{ steps.tag.outputs.tag }}
+          name: archimate-modeller-${{ steps.tag.outputs.tag }}
           path: |
             release-artifacts/*.zip
             release-artifacts/DELIVERY-MANIFEST.json
@@ -97,5 +97,5 @@ jobs:
         shell: bash
         run: |
           gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null
-          mapfile -t assets < <(python scripts/validate_release_assets_1_6_33.py             --version "${{ steps.tag.outputs.version }}"             --dir release-artifacts             --print-paths)
+          mapfile -t assets < <(python scripts/validate_current_release_assets.py             --version "${{ steps.tag.outputs.version }}"             --dir release-artifacts             --print-paths)
           gh release upload "$TAG" "${assets[@]}" --clobber --repo "${{ github.repository }}"

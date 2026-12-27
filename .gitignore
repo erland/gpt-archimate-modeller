@@ -16,3 +16,4 @@ examples/end-to-end/result/
 .DS_Store
 .idea/
 .vscode/
+templates/ea-project-split.bundle.json

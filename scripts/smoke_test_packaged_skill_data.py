@@ -13,7 +13,8 @@ ARCHIVES = {
     "chat": ("*-chat-*.zip", "assistant/skills"),
     "claude_skills": ("*-claude-skills-*.zip", "skills"),
     "opencode": ("*-opencode-*.zip", ".opencode/skills"),
-    "plugin": ("*-plugin-*.zip", "skills"),
+    "claude_plugin": ("*-claude-plugin-*.zip", "skills"),
+    "plugin": ("archimate-modeller-plugin-*.zip", "skills"),
 }
 checks = {
     "project-workflow": ["new_project", "assemble_project", "validate"],
